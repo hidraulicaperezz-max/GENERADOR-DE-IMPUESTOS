@@ -1,0 +1,829 @@
+
+/* =====================================================
+   DIRECCIONES HIDRÁULICA PÉREZ
+   GENERADOR PROFESIONAL DE PRESUPUESTOS
+   ===================================================== */
+
+
+/* ---------- 1. CONFIGURACIÓN GENERAL ---------- */
+
+:root {
+    --rojo: #d52b35;
+    --rojo-oscuro: #ad1e28;
+    --rojo-claro: #fff1f2;
+
+    --negro: #252a32;
+    --gris-oscuro: #535c68;
+    --gris: #89919c;
+    --gris-claro: #e5e8ec;
+    --fondo: #f1f3f6;
+    --blanco: #ffffff;
+
+    --sombra: 0 8px 30px rgba(31, 41, 55, 0.07);
+    --radio: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--negro);
+    line-height: 1.6;
+    padding: 35px 20px;
+}
+
+
+/* ---------- 2. CONTENEDOR PRINCIPAL ---------- */
+
+.generador {
+    max-width: 1050px;
+    margin: auto;
+    background: var(--blanco);
+    padding: 55px 55px;
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Línea roja superior */
+
+.generador::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: var(--rojo);
+}
+
+
+
+/* ---------- 3. ENCABEZADO ---------- */
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    padding-bottom: 35px;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.datos-empresa {
+    width: 100%;
+    max-width: 600px;
+}
+
+/* ---------- 4. LOGO OFICIAL ---------- */
+
+.logo-empresa {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 15px;
+    padding: 0;
+
+    opacity: 1;
+    transform: none;
+}
+
+.logo-oficial {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 460px;
+    object-fit: contain;
+
+    opacity: 1;
+    filter: none;
+}
+
+
+/* ---------- 5. TÍTULO DEL PRESUPUESTO ---------- */
+
+.seccion-presupuesto {
+    display: flex;
+    justify-content: flex-end;
+    margin: 35px 0;
+}
+
+.titulo-presupuesto {
+    text-align: right;
+}
+
+.titulo-presupuesto h1 {
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 5px;
+    color: #b5bac2;
+    margin-bottom: 4px;
+}
+
+.titulo-presupuesto p {
+    color: var(--gris);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.titulo-presupuesto input {
+    border: none;
+    outline: none;
+    color: var(--gris-oscuro);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: right;
+    background: transparent;
+    width: 145px;
+}
+
+
+/* ---------- 6. DATOS DEL CLIENTE ---------- */
+
+.datos-cliente {
+    position: relative;
+    overflow: hidden;
+    background: #f7f8fa;
+    border: 1px solid #edf0f3;
+    border-radius: var(--radio);
+    padding: 28px 32px;
+    margin: 30px 0 50px;
+}
+
+/* Marca de agua */
+
+.datos-cliente::after {
+    content: "HIDRÁULICA PÉREZ";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: rgba(213, 43, 53, 0.045);
+    pointer-events: none;
+}
+
+.datos-cliente h3 {
+    color: var(--gris);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.campo-cliente,
+.campo-vehiculo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.campo-cliente label,
+.campo-vehiculo label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.datos-cliente input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #dce1e7;
+    padding: 6px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--negro);
+    font-family: inherit;
+    outline: none;
+}
+
+.datos-cliente input:focus {
+    border-bottom-color: var(--rojo);
+}
+
+
+/* ---------- 7. DETALLE DEL PRESUPUESTO ---------- */
+
+.seccion-items {
+    margin-bottom: 35px;
+}
+
+.seccion-items h2,
+.seccion-condiciones h2,
+.seccion-autor h2,
+.seccion-historial h2 {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--negro);
+    margin-bottom: 20px;
+    padding-left: 12px;
+    border-left: 4px solid var(--rojo);
+}
+
+
+/* ---------- 8. TABLA DE PRODUCTOS Y TRABAJOS ---------- */
+
+.tabla-presupuesto {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.tabla-presupuesto thead {
+    border-bottom: 2px solid var(--gris-claro);
+}
+
+.tabla-presupuesto th {
+    padding: 13px 8px;
+    font-size: 11px;
+    font-weight: 850;
+    color: var(--gris-oscuro);
+    text-align: left;
+    letter-spacing: 0.5px;
+}
+
+.tabla-presupuesto th:nth-child(1) {
+    width: 43%;
+}
+
+.tabla-presupuesto th:nth-child(2) {
+    width: 10%;
+    text-align: center;
+}
+
+.tabla-presupuesto th:nth-child(3),
+.tabla-presupuesto th:nth-child(4) {
+    width: 17%;
+    text-align: right;
+}
+
+.tabla-presupuesto th:nth-child(5) {
+    width: 13%;
+    text-align: center;
+}
+
+.tabla-presupuesto td {
+    padding: 17px 8px;
+    border-bottom: 1px solid #edf0f3;
+    vertical-align: middle;
+}
+
+.tabla-presupuesto textarea,
+.tabla-presupuesto input {
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 9px 7px;
+    background: #fafbfc;
+    color: var(--negro);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.tabla-presupuesto textarea {
+    resize: vertical;
+    min-height: 55px;
+    line-height: 1.5;
+}
+
+.tabla-presupuesto textarea:focus,
+.tabla-presupuesto input:focus {
+    border-color: var(--rojo);
+    background: var(--blanco);
+}
+
+.tabla-presupuesto td:nth-child(2) input {
+    text-align: center;
+}
+
+.tabla-presupuesto td:nth-child(3) input {
+    text-align: right;
+}
+
+.tabla-presupuesto td:nth-child(4) {
+    text-align: right;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.total-item {
+    color: var(--negro);
+}
+
+
+/* ---------- 9. BOTONES ---------- */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.boton-agregar {
+    margin-top: 18px;
+    padding: 11px 17px;
+    background: var(--rojo-claro);
+    color: var(--rojo);
+    border: 1px solid #f4c6ca;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.boton-agregar:hover {
+    background: var(--rojo);
+    color: var(--blanco);
+}
+
+.eliminar-item {
+    padding: 7px 9px;
+    background: #fff0f0;
+    color: #bd2932;
+    border: none;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.eliminar-item:hover {
+    background: #bd2932;
+    color: white;
+}
+
+
+/* ---------- 10. TOTAL FINAL ---------- */
+
+.seccion-total {
+    display: flex;
+    justify-content: flex-end;
+    padding: 30px 0;
+    margin: 15px 0 35px;
+    border-top: 1px solid var(--gris-claro);
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.total-final {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.total-final span {
+    font-size: 19px;
+    color: var(--gris);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.total-final strong {
+    color: var(--rojo);
+    font-size: 34px;
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+
+/* ---------- 11. TÉRMINOS Y CONDICIONES ---------- */
+
+.seccion-condiciones {
+    margin: 40px 0;
+    padding: 25px;
+    background: #fafbfc;
+    border: 1px solid var(--gris-claro);
+    border-radius: 10px;
+}
+
+.selector-condiciones {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.selector-condiciones label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gris-oscuro);
+}
+
+.selector-condiciones select {
+    padding: 9px 12px;
+    background: var(--blanco);
+    border: 1px solid var(--gris-claro);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--negro);
+    outline: none;
+}
+
+.selector-condiciones select:focus {
+    border-color: var(--rojo);
+}
+
+.condiciones-reparacion h3 {
+    color: var(--rojo);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.condiciones-reparacion ol {
+    padding-left: 22px;
+}
+
+.condiciones-reparacion li {
+    color: var(--gris-oscuro);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 9px;
+    padding-left: 4px;
+}
+
+.tiempo-garantia {
+    margin-top: 15px;
+    color: var(--negro);
+    font-size: 13px;
+}
+
+.condiciones-cremallera-nueva {
+    padding: 17px;
+    background: var(--rojo-claro);
+    border-left: 4px solid var(--rojo);
+    border-radius: 5px;
+    color: var(--rojo-oscuro);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ---------- 12. DATOS DEL AUTOR ---------- */
+
+.seccion-autor {
+    margin: 35px 0;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.campo-autor {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-width: 400px;
+}
+
+.campo-autor label {
+    color: var(--gris);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.campo-autor input {
+    padding: 11px 13px;
+    background: #fafbfc;
+    border: 1px solid var(--gris-claro);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo-autor input:focus {
+    border-color: var(--rojo);
+}
+
+
+/* ---------- 13. ACCIONES DEL GENERADOR ---------- */
+
+.acciones-generador {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.acciones-generador button {
+    flex: 1;
+    min-width: 190px;
+    padding: 14px 17px;
+    border-radius: 7px;
+    border: none;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 0.4px;
+}
+
+#guardar-datos {
+    background: #e9edf2;
+    color: var(--negro);
+}
+
+#guardar-datos:hover {
+    background: #dce2e9;
+}
+
+#guardar-presupuesto {
+    background: #303944;
+    color: white;
+}
+
+#guardar-presupuesto:hover {
+    background: #1c232d;
+}
+
+#generar-pdf {
+    background: var(--rojo);
+    color: white;
+    box-shadow: 0 4px 12px rgba(213, 43, 53, 0.2);
+}
+
+#generar-pdf:hover {
+    background: var(--rojo-oscuro);
+    transform: translateY(-2px);
+}
+
+#limpiar-formulario {
+    background: white;
+    color: var(--rojo);
+    border: 1px solid #edc2c5;
+}
+
+#limpiar-formulario:hover {
+    background: var(--rojo-claro);
+}
+
+
+/* ---------- 14. HISTORIAL ---------- */
+
+.seccion-historial {
+    margin-top: 45px;
+    padding: 25px;
+    background: #f7f8fa;
+    border: 1px solid var(--gris-claro);
+    border-radius: 10px;
+}
+
+.seccion-historial p {
+    font-size: 13px;
+    color: var(--gris);
+}
+
+
+/* ---------- 15. PIE DE PÁGINA ---------- */
+
+.pie-pagina {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gris-claro);
+}
+
+.pie-pagina p:first-child {
+    color: var(--rojo);
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.pie-pagina p:last-child {
+    color: var(--gris);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+
+
+/* ---------- 16. RESPONSIVE: TABLETS ---------- */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .generador {
+        padding: 35px 22px;
+    }
+
+    .encabezado {
+        gap: 15px;
+    }
+
+    .datos-empresa {
+        max-width: 100%;
+    }
+
+    .logo-empresa {
+        max-width: 300px;
+        margin-bottom: 14px;
+        opacity: 1;
+        transform: none;
+    }
+
+    .logo-oficial {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        opacity: 1;
+    }
+
+    .total-final strong {
+        font-size: 28px;
+    }
+}
+
+
+
+/* ---------- 17. RESPONSIVE: CELULARES ---------- */
+
+@media (max-width: 520px) {
+
+    body {
+        padding: 0;
+        background: var(--blanco);
+    }
+
+    .generador {
+        border-radius: 0;
+        padding: 30px 16px;
+        box-shadow: none;
+    }
+
+    .encabezado {
+        flex-direction: column;
+        gap: 12px;
+        padding-bottom: 25px;
+    }
+
+    .datos-empresa {
+        width: 100%;
+    }
+
+    .logo-empresa {
+        width: 100%;
+        max-width: 380px;
+        margin-bottom: 14px;
+        padding: 0;
+        opacity: 1;
+        transform: none;
+    }
+
+    .logo-oficial {
+        width: 100%;
+        max-width: 380px;
+        height: auto;
+        opacity: 1;
+    }
+
+    .informacion-empresa {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .seccion-presupuesto {
+        margin: 25px 0;
+    }
+
+    .titulo-presupuesto h1 {
+        font-size: 26px;
+    }
+
+    .datos-cliente {
+        padding: 22px 18px;
+        margin-bottom: 35px;
+    }
+
+    .datos-cliente input {
+        font-size: 15px;
+    }
+
+    .seccion-items {
+        overflow-x: auto;
+    }
+
+    .tabla-presupuesto {
+        min-width: 650px;
+    }
+
+    .seccion-condiciones {
+        padding: 18px 15px;
+    }
+
+    .condiciones-reparacion li {
+        font-size: 11px;
+    }
+
+    .total-final {
+        gap: 10px;
+    }
+
+    .total-final span {
+        font-size: 15px;
+    }
+
+    .total-final strong {
+        font-size: 25px;
+    }
+
+    .acciones-generador {
+        flex-direction: column;
+    }
+
+    .acciones-generador button {
+        width: 100%;
+    }
+}
+
+
+/* ---------- 18. IMPRESIÓN Y PDF ---------- */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+        padding: 0;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .generador {
+        width: 100%;
+        max-width: none;
+        padding: 10px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .generador::before {
+        height: 6px;
+    }
+
+    .acciones-generador,
+    .boton-agregar,
+    .eliminar-item,
+    .columna-acciones,
+    .selector-condiciones,
+    .seccion-historial {
+        display: none !important;
+    }
+
+    .tabla-presupuesto {
+        min-width: 0;
+    }
+
+    .tabla-presupuesto textarea,
+    .tabla-presupuesto input,
+    .datos-cliente input,
+    .titulo-presupuesto input,
+    .campo-autor input {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        padding-left: 0;
+        padding-right: 0;
+        appearance: none;
+    }
+
+    .tabla-presupuesto textarea {
+        resize: none;
+    }
+
+    .datos-cliente,
+    .seccion-condiciones,
+    .seccion-total,
+    .item-presupuesto {
+        break-inside: avoid;
+    }
+
+    .pie-pagina {
+        margin-top: 25px;
+    }
+
+}

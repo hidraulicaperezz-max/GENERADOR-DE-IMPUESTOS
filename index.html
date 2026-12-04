@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generador de presupuestos de Direcciones Hidráulica Pérez">
+    <title>Generador de Presupuestos | Hidráulica Pérez</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="generador">
+
+        <!-- ENCABEZADO DE LA EMPRESA -->
+        <header class="encabezado">
+
+            <div class="datos-empresa">
+
+                <!-- LOGO OFICIAL -->
+                <div class="logo-empresa">
+                    <img
+                        src="logo-direcciones-hidraulica-perez.png"
+                        alt="Direcciones Hidráulica Pérez"
+                        class="logo-oficial">
+                </div>
+
+                <!-- INFORMACIÓN DE LA EMPRESA -->
+                <div class="informacion-empresa">
+                    <p><strong>CUIT:</strong> 20441544341</p>
+                    <p>33 ENTRE 32 Y 34 B. SANTA ELENA SÁENZ PEÑA CHACO</p>
+                    <p>+54 9 364 410-2180</p>
+                    <p>hidraulicaperezz@gmail.com</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DATOS DEL PRESUPUESTO -->
+        <section class="seccion-presupuesto">
+
+            <div class="titulo-presupuesto">
+                <h1>PRESUPUESTO</h1>
+
+                <p>
+                    N°:
+                    <input
+                        type="text"
+                        id="numero-presupuesto"
+                        value="PRE-198"
+                        aria-label="Número de presupuesto">
+                </p>
+
+                <p>
+                    Fecha:
+                    <input
+                        type="date"
+                        id="fecha-presupuesto"
+                        aria-label="Fecha del presupuesto">
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- DATOS DEL CLIENTE -->
+        <section class="datos-cliente">
+
+            <h3>PREPARADO PARA:</h3>
+
+            <div class="campo-cliente">
+                <label for="nombre-cliente">Nombre del cliente</label>
+                <input
+                    type="text"
+                    id="nombre-cliente"
+                    placeholder="Nombre del cliente">
+            </div>
+
+            <div class="campo-vehiculo">
+                <label for="nombre-vehiculo">Vehículo</label>
+                <input
+                    type="text"
+                    id="nombre-vehiculo"
+                    placeholder="Marca, modelo y año">
+            </div>
+
+        </section>
+
+
+        <!-- DETALLE DE LOS TRABAJOS Y REPUESTOS -->
+        <section class="seccion-items">
+
+            <h2>DETALLE DEL PRESUPUESTO</h2>
+
+            <table class="tabla-presupuesto">
+
+                <thead>
+                    <tr>
+                        <th>DESCRIPCIÓN</th>
+                        <th>CANT.</th>
+                        <th>PRECIO</th>
+                        <th>TOTAL</th>
+                        <th class="columna-acciones">ACCIÓN</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lista-items">
+
+                    <tr class="item-presupuesto">
+
+                        <td>
+                            <textarea
+                                class="descripcion-item"
+                                placeholder="Descripción del trabajo o repuesto"
+                                rows="2"></textarea>
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                class="cantidad-item"
+                                min="1"
+                                value="1">
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                class="precio-item"
+                                min="0"
+                                placeholder="0">
+                        </td>
+
+                        <td>
+                            <span class="total-item">$0</span>
+                        </td>
+
+                        <td class="columna-acciones">
+                            <button
+                                type="button"
+                                class="eliminar-item"
+                                aria-label="Eliminar artículo">
+                                Eliminar
+                            </button>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button
+                type="button"
+                id="agregar-item"
+                class="boton-agregar">
+                + AGREGAR OTRO ÍTEM
+            </button>
+
+        </section>
+
+
+        <!-- TOTAL DEL PRESUPUESTO -->
+        <section class="seccion-total">
+
+            <div class="total-final">
+                <span>TOTAL</span>
+                <strong id="total-presupuesto">$0</strong>
+            </div>
+
+        </section>
+
+
+        <!-- GARANTÍA Y CONDICIONES -->
+        <section class="seccion-condiciones">
+
+            <h2>TÉRMINOS Y CONDICIONES</h2>
+
+            <div class="selector-condiciones">
+
+                <label for="tipo-presupuesto">
+                    Tipo de presupuesto:
+                </label>
+
+                <select id="tipo-presupuesto">
+
+                    <option value="reparacion">
+                        Reparación
+                    </option>
+
+                    <option value="cremallera-nueva">
+                        Cremallera nueva
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CONDICIONES PARA REPARACIONES -->
+            <div id="condiciones-reparacion" class="condiciones-reparacion">
+
+                <h3>TÉRMINOS Y CONDICIONES DE GARANTÍA</h3>
+
+                <ol>
+                    <li>
+                        Luego de realizar una alineación del vehículo,
+                        se recomienda verificar el estado de los precintos,
+                        abrazaderas y fuelles, ya que en algunos casos
+                        pueden romperse o quedar flojos durante dicho
+                        procedimiento.
+                    </li>
+
+                    <li>
+                        Es recomendable revisar periódicamente el estado
+                        de los fuelles, ya que estos protegen el sistema
+                        de dirección contra el ingreso de polvo, agua
+                        y suciedad.
+                    </li>
+
+                    <li>
+                        En caso de presentarse una falla en la reparación,
+                        el sistema será revisado. Si durante la inspección
+                        se detecta oxidación en la barra de dirección
+                        causada por ingreso de agua debido a fuelles
+                        dañados, la reparación no tendrá garantía.
+                    </li>
+                </ol>
+
+                <p class="tiempo-garantia">
+                    <strong>Tiempo de garantía: 6 (seis) meses.</strong>
+                </p>
+
+            </div>
+
+
+            <!-- CONDICIONES PARA CREMALLERAS NUEVAS -->
+            <div
+                id="condiciones-cremallera-nueva"
+                class="condiciones-cremallera-nueva"
+                hidden>
+
+                <p>
+                    ESTE PRESUPUESTO TIENE UNA VALIDACIÓN DE 15 DÍAS.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATOS DEL AUTOR -->
+        <section class="seccion-autor">
+
+            <h2>DATOS DEL AUTOR</h2>
+
+            <div class="campo-autor">
+                <label for="nombre-autor">
+                    Preparado por:
+                </label>
+
+                <input
+                    type="text"
+                    id="nombre-autor"
+                    placeholder="Nombre y apellido del autor">
+            </div>
+
+        </section>
+
+
+        <!-- BOTONES DE ACCIONES -->
+        <section class="acciones-generador">
+
+            <button type="button" id="guardar-datos">
+                GUARDAR DATOS DE LA EMPRESA
+            </button>
+
+            <button type="button" id="guardar-presupuesto">
+                GUARDAR PRESUPUESTO
+            </button>
+
+            <button type="button" id="generar-pdf">
+                GENERAR Y DESCARGAR PDF
+            </button>
+
+            <button type="button" id="limpiar-formulario">
+                NUEVO PRESUPUESTO
+            </button>
+
+        </section>
+
+
+        <!-- HISTORIAL -->
+        <section class="seccion-historial">
+
+            <h2>PRESUPUESTOS ANTERIORES</h2>
+
+            <div id="historial-presupuestos">
+                <p>
+                    Todavía no hay presupuestos guardados.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="pie-pagina">
+
+            <p>DIRECCIONES HIDRÁULICA PÉREZ</p>
+            <p>Presidencia Roque Sáenz Peña - Chaco</p>
+
+        </footer>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
